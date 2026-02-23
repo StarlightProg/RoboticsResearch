@@ -1,12 +1,15 @@
 <mujoco model="ur10e scene">
+  <option gravity="0 0 -9.81"/>
+
   <include file="ur10e.xml"/>
+  <include file="cube.xml"/>
 
   <statistic center="0.4 0 0.4" extent="1"/>
 
   <visual>
     <headlight diffuse="0.6 0.6 0.6" ambient="0.1 0.1 0.1" specular="0 0 0"/>
     <rgba haze="0.15 0.25 0.35 1"/>
-    <global azimuth="120" elevation="-20"/>
+    <global azimuth="120" elevation="-20" offwidth="800" offheight="1200"/>
   </visual>
 
   <asset>
@@ -17,6 +20,11 @@
   </asset>
 
   <worldbody>
+    <camera
+    name="global_cam"
+    pos="1.2 -1.2 1.0"
+    xyaxes="0.707 0.707 0   -0.408 0.408 0.816"
+    fovy="60"/>
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
   </worldbody>

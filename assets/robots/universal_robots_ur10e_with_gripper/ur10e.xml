@@ -111,7 +111,7 @@
   </asset>
 
   <worldbody>
-    <light name="spotlight" mode="targetbodycom" target="wrist_2_link" pos="0 -1 2"/>
+    <!-- <light name="spotlight" mode="targetbodycom" target="wrist_2_link" pos="0 -1 2"/> -->
     <body name="base" quat="0 0 0 -1" childclass="ur10e">
       <inertial mass="4.0" pos="0 0 0" diaginertia="0.0061063308908 0.0061063308908 0.01125"/>
       <geom mesh="base_0" material="black" class="visual"/>
@@ -165,6 +165,12 @@
                   <geom material="linkgray" mesh="wrist3" class="visual"/>
                   <geom class="eef_collision" pos="0 0.097 0" quat="1 1 0 0" size="0.046 0.02"/>
                   <site name="attachment_site" pos="0 0.1 0" quat="-1 1 0 0"/>
+          
+                  <camera
+                    name="ee_cam"
+                    pos="0 0.1 0.1"
+                    quat="0.707 0.707 0 0"
+                    fovy="60"/>
 
 
                   <body name="robotiq_mount" pos="0 0.1 0" quat="-1 1 0 0" childclass="2f85">
